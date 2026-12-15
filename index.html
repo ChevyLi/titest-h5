@@ -31,6 +31,7 @@
   .sidenav a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.5px;padding:12px 22px;opacity:.55;border-left:3px solid transparent;transition:.2s}
   .sidenav a:hover,.sidenav a.active{opacity:1;border-left-color:var(--red);background:rgba(176,65,44,.06)}
   .sidenav small{font-size:10px;opacity:.45;padding:0 22px;margin-bottom:12px;letter-spacing:2px}
+  .nav-backdrop{display:none}
 
   .deck{position:relative;z-index:2;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   .page{position:relative;min-height:100vh;min-height:100dvh;padding:82px 24px 70px;display:flex;flex-direction:column;align-items:center;
@@ -133,14 +134,36 @@
   .sources{font-size:11px;line-height:2;opacity:.5;border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
 
   @media(max-width:860px){
-    .sidenav{display:none;width:min(78vw,280px);box-shadow:8px 0 30px rgba(0,0,0,.15)}
-    .page{padding:76px 14px 60px}
-    .inner{padding:24px 20px}
-    .cover .index{gap:18px 24px}
+    .sidenav{width:min(78vw,290px);box-shadow:8px 0 30px rgba(0,0,0,.18);transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+    body.nav-open .sidenav{transform:none;visibility:visible}
+    .nav-backdrop{display:block;position:fixed;inset:0;z-index:24;background:rgba(27,26,23,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+    body.nav-open .nav-backdrop{opacity:1;visibility:visible}
+    .page{padding:70px 12px 44px}
+    .inner{padding:22px 18px}
+    h1{font-size:clamp(34px,10vw,48px);margin-bottom:18px}
+    .cover h1{font-size:clamp(38px,11.4vw,54px)}
+    h2{font-size:clamp(24px,7.2vw,32px);margin-bottom:14px}
+    h3{font-size:15px;margin:22px 0 10px}
+    p,.lede{font-size:15.5px;line-height:1.85}
+    .kicker{letter-spacing:3px;margin-bottom:14px}
+    .lede br,.end-quote br{display:none}
+    .btn{font-size:16px;padding:14px 24px}
+    .opt{font-size:16px;padding:15px 14px}
+    .cover .index{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+    .cover .index div{min-width:0;padding-top:10px}
+    .cover .index b{font-size:26px}
+    .cover .index span{font-size:10.5px}
+    .rule{margin:20px 0}
     .stat-grid{gap:10px}
-    .stat{padding:14px}
-    .toc-grid{grid-template-columns:1fr;gap:10px}
-    .toc-card{padding:16px}
+    .stat{padding:13px 12px}
+    .stat b{font-size:clamp(26px,7.4vw,34px)}
+    .stat span{font-size:11.5px;margin-top:6px}
+    .toc-grid{grid-template-columns:1fr;gap:10px;margin-top:18px}
+    .toc-card{padding:16px 15px}
+    .toc-card strong{font-size:20px}
+    .toc-card span{font-size:12.5px}
+    .next-hint{bottom:14px;font-size:10px;letter-spacing:2px}
+    .footnote{font-size:10.5px;padding-top:22px}
     .end-quote{margin:12vh 0 30px}
   }
   @media(min-width:861px){
@@ -185,6 +208,7 @@
   <a href="#quiz" data-target="quiz">06 · 互动：8题测试</a>
   <a href="#end" data-target="end">07 · 结尾</a>
 </nav>
+<div class="nav-backdrop" id="navBackdrop"></div>
 
 <main class="deck" id="deck">
 
@@ -417,17 +441,23 @@
   /* 章节导航 / 进度 */
   var pages = Array.prototype.slice.call(deck.querySelectorAll('.page'));
   var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  var lenis = null;
+  function openNav(v){ document.body.classList.toggle('nav-open', !!v); }
   function go(id){
-    var el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    var el=$(id); if(!el) return;
+    openNav(false);
+    var top = el.getBoundingClientRect().top - deck.getBoundingClientRect().top + deck.scrollTop;
+    if (lenis && lenis.scrollTo) lenis.scrollTo(top, {offset:-56, duration:1.05});
+    else deck.scrollTo({top:top, behavior:'smooth'});
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-goto]'); if(t) go(t.getAttribute('data-goto'));
   });
   links.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); go(a.getAttribute('data-target')); }); });
-  $('menuBtn').addEventListener('click',function(){
-    var nav=$('sidenav');
-    if(nav.style.display==='none'||!nav.style.display) nav.style.display='flex'; else nav.style.display='none';
-  });
+  $('menuBtn').addEventListener('click',function(){ openNav(!document.body.classList.contains('nav-open')); });
+  var nb=$('navBackdrop');
+  if(nb) nb.addEventListener('click',function(){ openNav(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') openNav(false); });
   function onScroll(){
     var top=deck.scrollTop, max=deck.scrollHeight-deck.clientHeight;
     $('progressBar').style.width=(max>0?(top/max*100):0)+'%';
