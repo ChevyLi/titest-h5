@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>扫码看 · 一场体测的故事</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#dceae0 url("images/手绘纸张背景.jpg") center/cover no-repeat fixed}
+  .card{width:100%;max-width:860px;display:flex;flex-wrap:wrap;background:rgba(250,247,238,.96);
+    border:1px solid rgba(47,74,63,.16);box-shadow:0 24px 70px rgba(47,74,63,.22);overflow:hidden}
+  .left{flex:1 1 380px;padding:48px 42px;display:flex;flex-direction:column;justify-content:center}
+  .kicker{font-size:11px;letter-spacing:4px;color:#d4634a;margin-bottom:18px;font-weight:700}
+  h1{font-family:"STKaiti","KaiTi","Kaiti SC",serif;font-size:clamp(32px,5vw,48px);line-height:1.25;color:#2f4a3f;margin-bottom:18px}
+  h1 em{font-style:normal;color:#d4634a}
+  p{font-size:14px;line-height:1.9;color:#6c8076;margin-bottom:22px}
+  .tags span{display:inline-block;font-size:11px;letter-spacing:1px;border:1px dashed rgba(47,74,63,.35);
+    color:#2f4a3f;padding:6px 12px;margin:0 8px 8px 0;border-radius:20px}
+  .url{font-size:12px;color:#6c8076;word-break:break-all;margin-top:8px}
+  .right{flex:0 0 340px;max-width:100%;background:#2f4a3f;padding:40px 30px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px}
+  .qrbox{background:#fff;padding:16px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .qrbox img{display:block;width:220px;height:220px}
+  .scan{color:#f6f3ec;font-size:14px;letter-spacing:2px;text-align:center}
+  .scan b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:22px;color:#fff;margin-bottom:6px}
+  .hint{color:#cfe6da;font-size:12px;text-align:center;line-height:1.7}
+  @media(max-width:720px){
+    .card{flex-direction:column}
+    .left{padding:34px 26px}
+    .right{flex:1 1 auto;padding:32px 20px}
+    .qrbox img{width:200px;height:200px}
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <div class="kicker">INTERACTIVE STORY / 交互数据报道</div>
+      <h1>一场体测，<br>照见<em>当代大学生</em>的身体困境</h1>
+      <p>从一条「跑。了。800。我感觉我逝了」的消息开始。<br>132 份问卷、一张制度图解、一支两分钟短片，还有一个属于你的体测人格。</p>
+      <div class="tags"><span>交互数据报道</span><span>132 份问卷</span><span>8 题人格测试</span><span>2 分钟短片</span></div>
+      <div class="url">chevyli.github.io/titest-h5/</div>
+    </div>
+    <div class="right">
+      <div class="qrbox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAYAAAB65WHVAAAAAklEQVR4AewaftIAAAnlSURBVO3BwY0ot7IlwKNEG0QTuKe93NMEeqTR9kGbKgj1kXc6Iv76+x8BoJ0KAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLP3lprBn+m7tP3hhr5it3n7wx1sxTd598aayZLu4+eWqsmTfuPnlqrJk37j55Y6wZ/pu7T56qANBSBYCWKgC0VAGgpQoALVUAaKkCQEsVAFqqANBSBYCWKgC09JOP3X3yG4w185W7T94Ya+apsWbeuPvkqbFmurj75I2xZt4Ya6aDu0+6uPvkNxhr5isVAFqqANBSBYCWKgC0VAGgpQoALVUAaKkCQEsVAFqqANDSTxoZa6aLu0+6GGvmjbtP/kR3n7wx1sxX7j55Y6yZDsaaeePuky7Gmuni7pMOKgC0VAGgpQoALVUAaKkCQEsVAFqqANBSBYCWKgC0VAGgpQoALf2E9u4+eWOsGf7XWDNv3H3yJ7r7hP9/VABoqQJASxUAWqoA0FIFgJYqALRUAaClCgAtVQBoqQJASxUAWvoJv9rdJ2+MNfPU3SdvjDXzlbtP3hhr5o27T54aawaeqADQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAln7SyN0n/NtYM2/cffLUWDNv3H3ylbtPfoO7T74y1swbd590cfcJ/6sCQEsVAFqqANBSBYCWKgC0VAGgpQoALVUAaKkCQEsVAFqqANDSTz421gy/01gzb9x98sZYM0/dfdLFWDNv3H3yJxprhv+mAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBa+slLd5/wf+vukzfGmnnq7pM3xpp56u4T/v9y9wn/dyoAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC399fc/8sJYM2/cffLUWDNv3H3SxVgzX7n75Ctjzbxx98lXxprp4u6TLsaaeeruky7Gmnnj7pOvjDXzxt0nT40188bdJ09VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBa+slLd5+8MdZMF2PNfOXuk6fGmnljrJk/0Vgzv8VYM0/dffKVsWb4t7tP3hhrpoMKAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGjpJx+7++SpsWbeGGvmjbtPnhpr5o2xZv5Ed590cffJV8aaeWOsmTfuPvkN7j55aqyZr4w186W7T54aa+YrFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAln7ysbFm/kR3n3xlrJkv3X3y1FgzXYw188bdJ0/dfdLFWDNv3H3ylbFmfoO7T75y98lXKgC0VAGgpQoALVUAaKkCQEsVAFqqANBSBYCWKgC0VAGgpZ+8NNbMG3efPDXWzJ9qrJmn7j750lgzT9198sZYM7/BWDNv3H3SwVgzb9x98sZYM0/dffKVu0+6GGvmjbtPnqoA0FIFgJYqALRUAaClCgAtVQBoqQJASxUAWqoA0FIFgJYqALT0k5fuPnljrJmn7j750lgzX7n75E801swbd5/8icaa+dJYM0/dffLGWDN/orFm3rj7pIuxZjqoANBSBYCWKgC0VAGgpQoALVUAaKkCQEsVAFqqANBSBYCWKgC09JOP3X3ylbFm3rj75KmxZt4Ya+Yrd5985e6TN8aa+Q3uPuHf7j75ylgzT9198qW7T54aa+YrFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQ0l9//yNNjDXzxt0nf6KxZr5098lvMNbMU3efvDHWzBt3nzw11swbd588NdbMG3effGWsmTfuPuF/VQBoqQJASxUAWqoA0FIFgJYqALRUAaClCgAtVQBoqQJASxUAWvrJS2PNvHH3yVN3n7wx1swbd598ZayZr9x98pWxZr5y98kbY838BnefvDHWzFN3n3xprBn+11gzb9x98lQFgJYqALRUAaClCgAtVQBoqQJASxUAWqoA0FIFgJYqALRUAaCln7x09wn/dvdJF2PNdDDWTBdjzbxx98lXxpr5ylgzb9x98huMNfMnqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAln7y0lgz/NtYM1+5++Qrd5/8BmPNvDHWzFfuPnljrJmn7j55Y6yZN+4+eWqsmTfGmvnK3SdfGWvmKxUAWqoA0FIFgJYqALRUAaClCgAtVQBoqQJASxUAWqoA0FIFgJb++vsfaWKsmT/V3SdfGWvmK3efvDHWzFN3n7wx1swbd598ZayZN+4++RONNfPG3SdfGWvmqbtPfoMKAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGjpJy+NNdPF3SddjDXz1N0nf6q7T/5EY828cffJn2ismS+NNdPBWDNv3H3yxlgzT9198pUKAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLf/39j9DaWDNd3H3y1Fgzb9x98pWxZrq4++QrY828cfdJF2PNdHH3yVNjzbxx98lTFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAln7y0lgz/Dd3n3Rx98kbY818ZayZLu4+eWOsmafGmnnj7pMuxpp56u6Tr9x98htUAGipAkBLFQBaqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLP/nY3Se/wVgzX7n75I2xZr5y90kXY810cffJU2PNvDHWTBd3n/C/7j75SgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAlioAtFQBoKWfNDLWTBd3n/wGY828cffJU2PN8G93n7wx1sxXxpr5E40188bdJ18Za+aNu0+eqgDQUgWAlioAtFQBoKUKAC1VAGipAkBLFQBaqgDQUgWAln4CL4w18xuMNfPG3SdPjTXTxd0nXYw185WxZt64+6SDCgAtVQBoqQJASxUAWqoA0FIFgJYqALRUAaClCgAtVQBoqQJASz+hvbFmurj75KmxZr5098lTY828cffJG2PNPHX3yVfGmnljrJk37j7p4O6TL40100EFgJYqALRUAaClCgAtVQBoqQJASxUAWqoA0FIFgJYqALRUAaClnzRy9wn/dvfJG2PNPHX3yVfuPnljrJmv3H3yxlgzb9x98huMNdPBWDNv3H3yxt0nHVQAaKkCQEsVAFqqANBSBYCWKgC0VAGgpQoALVUAaKkCQEs/+dhYM/w3Y838BneffGWsGf67u0+eGmvmNxhr5o27T56qANBSBYCWKgC0VAGgpQoALVUAaKkCQEsVAFqqANBSBYCWKgC09Nff/wgA7VQAaKkCQEsVAFqqANBSBYCWKgC0VAGgpQoALVUAaKkCQEv/D3lXI1EGi74YAAAAAElFTkSuQmCC" alt="扫码打开 H5"></div>
+      <div class="scan"><b>扫码打开</b>手机长按识别二维码</div>
+      <div class="hint">建议微信内打开 · 可分享给同学</div>
+    </div>
+  </div>
+</body>
+</html>
